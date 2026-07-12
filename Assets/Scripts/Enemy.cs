@@ -31,21 +31,23 @@ public class Enemy : MonoBehaviour
     public int maxBurst = 7;
     public float burstFireRate = 0.15f;
 
-    [Header("Настройки урона (Damage & Knockback)")]
-    public float minShootDamage = 10f;
-    public float maxShootDamage = 20f;
-    public float meleeDamage = 40f;
-    public float knockbackForce = 15f;
-    public float knockbackUpForce = 5f;
+    [Tooltip("Насколько Шрек косой (0 - снайпер, 2 - очень косой)")]
+    public float shootSpread = 1.5f;
+
+    [Header("Настройки урона (Damage)")]
+    public float minShootDamage = 5f;
+    public float maxShootDamage = 12f;
+    public float meleeDamage = 30f;
 
     [Header("Ссылки и Здоровье")]
     public GameObject rifleObject;
     public float health = 150f;
+    private bool isDead = false; 
 
     [Header("Эффекты стрельбы")]
-    public Transform firePoint; 
-    public GameObject muzzleFlashPrefab; 
-    public GameObject tracerPrefab; 
+    public Transform firePoint;
+    public GameObject muzzleFlashPrefab;
+    public GameObject tracerPrefab;
 
     [Header("Звуки Шрека")]
     public AudioClip[] footstepSounds;
@@ -95,7 +97,7 @@ public class Enemy : MonoBehaviour
 
     void Update()
     {
-        if (player == null || health <= 0) return;
+        if (player == null || isDead) return;
 
         if (playerController != null && playerController.isDead)
         {
@@ -122,7 +124,6 @@ public class Enemy : MonoBehaviour
     void ChangeAnimation(string newAnim, float crossfadeTime = 0.2f)
     {
         if (currentAnimState == newAnim) return;
-
         anim.CrossFadeInFixedTime(newAnim, crossfadeTime);
         currentAnimState = newAnim;
     }
@@ -161,7 +162,6 @@ public class Enemy : MonoBehaviour
     void WaitLogic()
     {
         agent.isStopped = true;
-
         ChangeAnimation(ANIM_DANCE);
 
         timer += Time.deltaTime;
@@ -224,7 +224,6 @@ public class Enemy : MonoBehaviour
             if (playerController != null && playerController.isDead) break;
 
             ChangeAnimation(ANIM_SHOOT, 0.05f);
-
             if (shootSound != null) audioSource.PlayOneShot(shootSound);
 
             if (muzzleFlashPrefab != null && firePoint != null)
@@ -233,20 +232,40 @@ public class Enemy : MonoBehaviour
                 Destroy(flash, 0.1f);
             }
 
-            if (tracerPrefab != null && firePoint != null)
+            if (firePoint != null)
             {
-                GameObject tracer = Instantiate(tracerPrefab, firePoint.position, Quaternion.identity);
-                LineRenderer lr = tracer.GetComponent<LineRenderer>();
-                if (lr != null)
-                {
-                    lr.SetPosition(0, firePoint.position);
-                    lr.SetPosition(1, player.position + Vector3.up * 1f);
-                }
-                Destroy(tracer, 0.05f);
-            }
+                Vector3 targetPos = player.position + Vector3.up * 1f;
+                Vector3 dirToTarget = (targetPos - firePoint.position).normalized;
 
-            float damage = Random.Range(minShootDamage, maxShootDamage);
-            if (playerController != null) playerController.TakeDamage(damage);
+                dirToTarget.x += Random.Range(-shootSpread, shootSpread) * 0.1f;
+                dirToTarget.y += Random.Range(-shootSpread, shootSpread) * 0.1f;
+                dirToTarget.z += Random.Range(-shootSpread, shootSpread) * 0.1f;
+                dirToTarget = dirToTarget.normalized;
+
+                Vector3 tracerEndPos = firePoint.position + dirToTarget * shootDistance;
+
+                if (Physics.Raycast(firePoint.position, dirToTarget, out RaycastHit hit, shootDistance, obstacleMask))
+                {
+                    tracerEndPos = hit.point;
+                    if (hit.transform.CompareTag("Player"))
+                    {
+                        float damage = Random.Range(minShootDamage, maxShootDamage);
+                        if (playerController != null) playerController.TakeDamage(damage);
+                    }
+                }
+
+                if (tracerPrefab != null)
+                {
+                    GameObject tracer = Instantiate(tracerPrefab, firePoint.position, Quaternion.identity);
+                    LineRenderer lr = tracer.GetComponent<LineRenderer>();
+                    if (lr != null)
+                    {
+                        lr.SetPosition(0, firePoint.position);
+                        lr.SetPosition(1, tracerEndPos);
+                    }
+                    Destroy(tracer, 0.05f);
+                }
+            }
 
             yield return new WaitForSeconds(burstFireRate);
         }
@@ -308,23 +327,22 @@ public class Enemy : MonoBehaviour
     IEnumerator MeleeAttackRoutine()
     {
         isMeleeAttacking = true;
-
         ChangeAnimation(ANIM_MELEE, 0.1f);
 
-        yield return new WaitForSeconds(0.4f);
+        yield return new WaitForSeconds(0.15f);
 
-        if (Vector3.Distance(transform.position, player.position) <= meleeDistance + 0.5f)
+        if (Vector3.Distance(transform.position, player.position) <= meleeDistance + 1f)
         {
             if (meleeSound != null) audioSource.PlayOneShot(meleeSound);
 
             if (playerController != null)
             {
                 playerController.TakeDamage(meleeDamage);
-                playerController.ApplyExplosionImpact(transform.position, 1f, 2f, true, knockbackForce, knockbackUpForce);
+                playerController.StartCameraShake(0.4f, 0.5f); 
             }
         }
 
-        yield return new WaitForSeconds(0.6f);
+        yield return new WaitForSeconds(0.85f);
         isMeleeAttacking = false;
     }
 
@@ -358,6 +376,8 @@ public class Enemy : MonoBehaviour
 
     public void TakeDamage(float amount)
     {
+        if (isDead) return;
+
         health -= amount;
 
         if (health > 0 && currentState == AIState.Patrol || currentState == AIState.Wait)
@@ -368,18 +388,35 @@ public class Enemy : MonoBehaviour
 
         if (health <= 0f)
         {
-            if (deathSound != null)
-            {
-                GameObject a = new GameObject("DeathSound");
-                a.transform.position = transform.position;
-                AudioSource s = a.AddComponent<AudioSource>();
-                s.clip = deathSound;
-                s.spatialBlend = 1f;
-                s.Play();
-                Destroy(a, deathSound.length);
-            }
-
-            Destroy(gameObject);
+            Die();
         }
+    }
+
+    void Die()
+    {
+        isDead = true;
+
+        agent.isStopped = true;
+        agent.enabled = false;
+
+        Collider col = GetComponent<Collider>();
+        if (col != null) col.enabled = false;
+
+        if (rifleObject != null) rifleObject.SetActive(false);
+
+        if (deathSound != null)
+        {
+            GameObject a = new GameObject("DeathSound");
+            a.transform.position = transform.position;
+            AudioSource s = a.AddComponent<AudioSource>();
+            s.clip = deathSound;
+            s.spatialBlend = 1f;
+            s.Play();
+            Destroy(a, deathSound.length);
+        }
+
+        transform.Rotate(Vector3.right, -90f);
+
+        Destroy(gameObject, 5f); 
     }
 }

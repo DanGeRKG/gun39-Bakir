@@ -26,6 +26,13 @@ public class DestructibleDoor : MonoBehaviour
     public int sniperBreakRadius = 6;
     public int sniperIndentRadius = 9;
 
+    [Header("Настройки разрушения (Поломка и Проходимость)")]
+    [Tooltip("Доля разрушения всей двери (0.0 - 1.0), при которой механизм ломается и дверь заклинивает")]
+    public float mechanismBreakThreshold = 0.3f;
+
+    [Tooltip("Доля разрушения одной зоны, при которой исчезает невидимая стена, открывая проход игроку")]
+    public float zoneClearThreshold = 0.95f;
+
     [Header("Общие настройки и Визуал")]
     public float indentDepth = 0.015f;
     public float openSpeed = 5f;
@@ -511,20 +518,25 @@ public class DestructibleDoor : MonoBehaviour
 
     void CheckZoneColliders()
     {
-        if (_bottomCollider != null && (float)_brokenBottom / _cubesInZone > 0.6f)
+        int totalBroken = _brokenBottom + _brokenMid + _brokenTop;
+        int totalCubes = gridWidth * gridHeight;
+
+        if (!_isDestroyed && ((float)totalBroken / totalCubes) >= mechanismBreakThreshold)
+        {
+            _isDestroyed = true; 
+        }
+
+        if (_bottomCollider != null && (float)_brokenBottom / _cubesInZone > zoneClearThreshold)
         {
             Destroy(_bottomCollider);
-            _isDestroyed = true;
         }
-        if (_midCollider != null && (float)_brokenMid / _cubesInZone > 0.6f)
+        if (_midCollider != null && (float)_brokenMid / _cubesInZone > zoneClearThreshold)
         {
             Destroy(_midCollider);
-            _isDestroyed = true;
         }
-        if (_topCollider != null && (float)_brokenTop / _cubesInZone > 0.6f)
+        if (_topCollider != null && (float)_brokenTop / _cubesInZone > zoneClearThreshold)
         {
             Destroy(_topCollider);
-            _isDestroyed = true;
         }
     }
 }
