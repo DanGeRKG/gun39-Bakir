@@ -13,6 +13,7 @@ public class CollectorCollectState : ICollectorState
         if (ai.targetCube != null)
         {
             ai.agent.SetDestination(ai.targetCube.transform.position);
+            Debug.Log("Шрек: Иду к кубу!");
         }
     }
 
@@ -29,23 +30,27 @@ public class CollectorCollectState : ICollectorState
             ai.agent.SetDestination(ai.targetCube.transform.position);
             float distance = Vector3.Distance(ai.transform.position, ai.targetCube.transform.position);
 
-            if (distance < 1.5f)
+            if (distance < 2.0f)
             {
+                Debug.Log("Шрек: Подошел, готовлю удар!");
                 _isPunching = true;
                 ai.agent.isStopped = true;
                 ai.animator.SetBool("isWalking", false);
 
+                ai.transform.LookAt(new Vector3(ai.targetCube.transform.position.x, ai.transform.position.y, ai.targetCube.transform.position.z));
+
                 ai.animator.SetTrigger("RiflePunch");
-                _punchTimer = 1.5f; 
+                _punchTimer = 1.5f;
             }
         }
         else
         {
             _punchTimer -= Time.deltaTime;
 
-            if (_punchTimer <= 1.0f && ai.targetCube.isAvailable)
+            if (_punchTimer <= 0.7f && ai.targetCube.isAvailable)
             {
-                ai.targetCube.Collect(); 
+                Debug.Log("Шрек: Удар кулаком!");
+                ai.targetCube.Collect();
             }
 
             if (_punchTimer <= 0f)
@@ -55,5 +60,5 @@ public class CollectorCollectState : ICollectorState
         }
     }
 
-    public void Exit(ShrekCollectorAI ai) { }
+    public void Exit(ShrekCollectorAI ai) { ai.agent.isStopped = false; }
 }

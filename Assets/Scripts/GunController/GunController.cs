@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class GunController : MonoBehaviour
+public partial class GunController : MonoBehaviour
 {
     [Header("Тип оружия (Weapon Type)")]
     public bool isMelee = false;
@@ -34,7 +34,7 @@ public class GunController : MonoBehaviour
     public Vector3 meleeIdlePos = new Vector3(0.472f, 0.027f, 0.677f);
     public Vector3 meleeIdleRot = new Vector3(-82.6f, 295.7f, -219.3f);
     [Space(3)]
-    public Vector3 meleeSprintPos; 
+    public Vector3 meleeSprintPos;
     public Vector3 meleeSprintRot;
 
     [Header("2. Комбо при ходьбе (Walk Attacks)")]
@@ -57,26 +57,23 @@ public class GunController : MonoBehaviour
     public Vector3 meleeSprintCombo2Rot;
 
     [Header("4. Тяжелая атака (Зажатие ЛКМ)")]
-    public Vector3 meleeChargePos; 
+    public Vector3 meleeChargePos;
     public Vector3 meleeChargeRot;
     [Space(3)]
-    public Vector3 meleeHeavyStrikePos; 
+    public Vector3 meleeHeavyStrikePos;
     public Vector3 meleeHeavyStrikeRot;
 
     [Header("5. Подкат (Мясорубка)")]
-    public Vector3 meleeSlidePos; 
+    public Vector3 meleeSlidePos;
     public Vector3 meleeSlideRot;
-
 
     [Header("Процедурная анимация (Weapon Bob & Sway)")]
     public float swayPosAmount = 0.02f;
     public float swayRotAmount = 3f;
     public float swaySmoothness = 12f;
-
     [Space(5)]
     public float idleBobAmount = 0.005f;
     public float idleBobSpeed = 1.5f;
-
     [Space(5)]
     public float walkBobAmountPos = 0.015f;
     public float walkBobAmountRot = 1.5f;
@@ -98,10 +95,8 @@ public class GunController : MonoBehaviour
     public float recoilKickback = 0.2f;
     public float recoilRotation = 8f;
     public float recoilRecoverySpeed = 6f;
-
     public float cameraRecoilUp = 1.5f;
     public float cameraRecoilSide = 0.5f;
-
     public float baseSpread = 0.02f;
     public float maxSpread = 0.15f;
     public float spreadIncrease = 0.02f;
@@ -125,8 +120,6 @@ public class GunController : MonoBehaviour
     public Transform firePoint;
     public GameObject muzzleFlashPrefab;
     public GameObject tracerPrefab;
-
-    [Header("Следы от пуль и Кровь")]
     public GameObject impactEffect;
     public GameObject bloodPrefab;
 
@@ -142,7 +135,6 @@ public class GunController : MonoBehaviour
     public GameObject projectilePrefab;
     public float throwForce = 15f;
     public int maxPenetrations = 1;
-
     public Camera fpsCamera;
 
     private float _nextFireTime = 0f;
@@ -170,8 +162,8 @@ public class GunController : MonoBehaviour
     private float _nextSlideDamageTime = 0f;
     private float _idleBobTimer = 0f;
 
-    public bool IsReloading() { return isReloading; }
-    public bool IsMeleeCharging() { return _isMeleeCharging; }
+    public bool IsReloading() => isReloading;
+    public bool IsMeleeCharging() => _isMeleeCharging;
 
     void Awake()
     {
@@ -233,10 +225,7 @@ public class GunController : MonoBehaviour
 
         if (isMelee && canUseWeapon)
         {
-            if (_comboStep > 0 && Time.time > _lastMeleeAttackTime + fireRate + 0.5f)
-            {
-                _comboStep = 0;
-            }
+            if (_comboStep > 0 && Time.time > _lastMeleeAttackTime + fireRate + 0.5f) _comboStep = 0;
 
             if (_player != null && _player.isSliding)
             {
@@ -268,7 +257,6 @@ public class GunController : MonoBehaviour
             else
             {
                 _isMeleeMeatgrinder = false;
-
                 if (Input.GetMouseButtonDown(0)) _meleeChargeTimer = 0f;
 
                 if (Input.GetMouseButton(0))
@@ -285,12 +273,10 @@ public class GunController : MonoBehaviour
                         if (_meleeChargeTimer >= heavyChargeTimeRequired)
                             StartCoroutine(MeleeStrikeRoutine(meleeHeavyStrikePos, meleeHeavyStrikeRot, true));
                         else
-                            ExecuteLightMeleeAttack(isSprinting); 
+                            ExecuteLightMeleeAttack(isSprinting);
                     }
-                    else if (!_isMeleeAttacking)
-                    {
-                        ExecuteLightMeleeAttack(isSprinting);
-                    }
+                    else if (!_isMeleeAttacking) ExecuteLightMeleeAttack(isSprinting);
+
                     _meleeChargeTimer = 0f;
                 }
             }
@@ -315,7 +301,7 @@ public class GunController : MonoBehaviour
                 targetBasePos = meleeChargePos;
                 targetBaseRot = Quaternion.Euler(meleeChargeRot);
             }
-            else if (_comboStep == 1 && !_isMeleeAttacking) 
+            else if (_comboStep == 1 && !_isMeleeAttacking)
             {
                 targetBasePos = meleeComboWaitPos;
                 targetBaseRot = Quaternion.Euler(meleeComboWaitRot);
@@ -424,8 +410,6 @@ public class GunController : MonoBehaviour
         transform.localPosition = finalPos;
         transform.localRotation = finalRot;
 
-
-        // --- ЛОГИКА СТРЕЛЬБЫ ---
         if (!canUseWeapon || isReloading || isMelee) return;
 
         if (Input.GetKeyDown(KeyCode.R) && currentAmmo < magSize && totalAmmo > 0)
@@ -446,326 +430,6 @@ public class GunController : MonoBehaviour
             _nextFireTime = Time.time + fireRate;
             StartCoroutine(ThrowRoutine());
         }
-    }
-
-    void ExecuteLightMeleeAttack(bool isSprintAttack)
-    {
-        if (Time.time > _lastMeleeAttackTime + fireRate + 0.5f) _comboStep = 0;
-
-        Vector3 strikePos; Vector3 strikeRot;
-
-        if (isSprintAttack)
-        {
-            strikePos = (_comboStep == 0) ? meleeSprintCombo1Pos : meleeSprintCombo2Pos;
-            strikeRot = (_comboStep == 0) ? meleeSprintCombo1Rot : meleeSprintCombo2Rot;
-        }
-        else
-        {
-            strikePos = (_comboStep == 0) ? meleeWalkCombo1Pos : meleeWalkCombo2Pos;
-            strikeRot = (_comboStep == 0) ? meleeWalkCombo1Rot : meleeWalkCombo2Rot;
-        }
-
-        _comboStep = (_comboStep + 1) % 2;
-        _lastMeleeAttackTime = Time.time;
-
-        StartCoroutine(MeleeStrikeRoutine(strikePos, strikeRot, false));
-    }
-
-    IEnumerator MeleeStrikeRoutine(Vector3 strikePos, Vector3 strikeRotEuler, bool isHeavy)
-    {
-        _isMeleeAttacking = true;
-
-        if (isHeavy && _player != null)
-            _player.ApplyMeleeSlowdown(1.5f, 0.2f);
-
-        Quaternion strikeRot = Quaternion.Euler(strikeRotEuler);
-        Vector3 startPos = _animPos;
-        Quaternion startRot = _animRot;
-
-        float attackPhase = fireRate * (isHeavy ? 0.2f : 0.3f);
-
-        float t = 0;
-        while (t < 1f)
-        {
-            t += Time.deltaTime / attackPhase;
-            _animPos = Vector3.Lerp(startPos, strikePos, t);
-            _animRot = Quaternion.Slerp(startRot, strikeRot, t);
-            yield return null;
-        }
-
-        if (isHeavy)
-        {
-            float originalDamage = damage;
-            damage *= heavyDamageMultiplier;
-            HitScanShoot();
-            damage = originalDamage;
-
-            if (_player != null) _player.StartCameraShake(0.4f, 0.2f);
-        }
-        else
-        {
-            HitScanShoot();
-        }
-
-        _isMeleeAttacking = false;
-    }
-
-    IEnumerator ReloadRoutine()
-    {
-        isReloading = true;
-        isAiming = false;
-
-        Vector3 targetReloadPos = new Vector3(0, -0.4f, 0);
-        Quaternion targetReloadRot = Quaternion.Euler(45f, 0f, 0f);
-
-        float t = 0;
-        while (t < 0.3f)
-        {
-            t += Time.deltaTime;
-            _reloadOffsetPos = Vector3.Lerp(Vector3.zero, targetReloadPos, t / 0.3f);
-            _reloadOffsetRot = Quaternion.Slerp(Quaternion.identity, targetReloadRot, t / 0.3f);
-            yield return null;
-        }
-
-        if (isShotgun)
-        {
-            while (currentAmmo < magSize && totalAmmo > 0)
-            {
-                if (Input.GetMouseButtonDown(0)) break;
-                yield return new WaitForSeconds(reloadTime);
-                if (Input.GetMouseButtonDown(0)) break;
-
-                currentAmmo++;
-                totalAmmo--;
-
-                if (audioSource != null && reloadSound != null)
-                {
-                    audioSource.pitch = soundPitch;
-                    audioSource.PlayOneShot(reloadSound);
-                }
-                if (_player != null) _player.UpdateUI();
-            }
-
-            yield return new WaitForSeconds(0.2f);
-            if (audioSource != null && boltSound != null)
-            {
-                audioSource.pitch = soundPitch;
-                audioSource.PlayOneShot(boltSound);
-            }
-            yield return new WaitForSeconds(0.3f);
-        }
-        else
-        {
-            if (audioSource != null && reloadSound != null)
-            {
-                audioSource.pitch = soundPitch;
-                audioSource.PlayOneShot(reloadSound);
-            }
-
-            yield return new WaitForSeconds(reloadTime * 0.4f);
-
-            int ammoNeeded = magSize - currentAmmo;
-            int ammoToLoad = Mathf.Min(ammoNeeded, totalAmmo);
-            currentAmmo += ammoToLoad;
-            totalAmmo -= ammoToLoad;
-        }
-
-        t = 0;
-        while (t < 0.4f)
-        {
-            t += Time.deltaTime;
-            _reloadOffsetPos = Vector3.Lerp(targetReloadPos, Vector3.zero, t / 0.4f);
-            _reloadOffsetRot = Quaternion.Slerp(targetReloadRot, Quaternion.identity, t / 0.4f);
-            yield return null;
-        }
-
-        _reloadOffsetPos = Vector3.zero;
-        _reloadOffsetRot = Quaternion.identity;
-        isReloading = false;
-
-        if (isThrowable) SetWeaponVisible(true);
-        if (_player != null) _player.UpdateUI();
-    }
-
-    void Shoot()
-    {
-        if (audioSource != null && shootSound != null)
-        {
-            audioSource.pitch = soundPitch;
-            audioSource.PlayOneShot(shootSound);
-        }
-
-        if (!isMelee)
-        {
-            currentAmmo--;
-            if (_player != null) _player.UpdateUI();
-
-            _currentRecoilZ = recoilKickback;
-            _currentRecoilRotX = recoilRotation;
-            _currentRecoilRotY = Random.Range(-recoilRotation / 3f, recoilRotation / 3f);
-
-            if (_player != null)
-            {
-                float kickUp = isAiming ? cameraRecoilUp * 0.5f : cameraRecoilUp;
-                float kickSide = Random.Range(-cameraRecoilSide, cameraRecoilSide);
-                _player.SendMessage("ApplyCameraRecoil", new Vector2(kickUp, kickSide), SendMessageOptions.DontRequireReceiver);
-            }
-
-            _currentSpread = Mathf.Clamp(_currentSpread + spreadIncrease, 0, maxSpread);
-
-            if (muzzleFlashPrefab != null && firePoint != null)
-            {
-                GameObject flash = Instantiate(muzzleFlashPrefab, firePoint.position, firePoint.rotation, firePoint);
-                Destroy(flash, 0.1f);
-            }
-
-            if (casingPrefab != null && casingEjectPoint != null)
-            {
-                GameObject casing;
-                if (_casingPool.Count >= maxCasingsPool)
-                {
-                    casing = _casingPool.Dequeue();
-                    casing.transform.position = casingEjectPoint.position;
-                    casing.transform.rotation = casingEjectPoint.rotation;
-                }
-                else casing = Instantiate(casingPrefab, casingEjectPoint.position, casingEjectPoint.rotation);
-
-                casing.SetActive(true);
-                Rigidbody rb = casing.GetComponent<Rigidbody>();
-                if (rb != null)
-                {
-                    rb.velocity = Vector3.zero; rb.angularVelocity = Vector3.zero;
-                    Vector3 ejectDirection = casingEjectPoint.right + casingEjectPoint.up * 0.5f;
-                    rb.AddForce(ejectDirection * casingEjectForce, ForceMode.Impulse);
-                    rb.AddTorque(new Vector3(Random.Range(-50f, 50f), Random.Range(-50f, 50f), Random.Range(-50f, 50f)));
-                }
-                _casingPool.Enqueue(casing);
-            }
-
-            if (boltSound != null) StartCoroutine(PlayBoltSoundRoutine());
-        }
-
-        HitScanShoot();
-    }
-
-    IEnumerator PlayBoltSoundRoutine()
-    {
-        yield return new WaitForSeconds(fireRate * 0.4f);
-        if (audioSource != null && boltSound != null)
-        {
-            audioSource.pitch = soundPitch;
-            audioSource.PlayOneShot(boltSound);
-        }
-    }
-
-    void HitScanShoot()
-    {
-        int shots = isShotgun ? shotgunPellets : 1;
-        bool hitSomething = false;
-
-        for (int i = 0; i < shots; i++)
-        {
-            Vector3 shootDirection = fpsCamera.transform.forward;
-
-            float finalSpread = isAiming ? (baseSpread / 2f) + _currentSpread : baseSpread + _currentSpread;
-            if (isShotgun) finalSpread = 0.1f;
-            if (isMelee) finalSpread = 0f;
-
-            if (_player != null && !_player.IsEffectivelyGrounded() && !isMelee && !isThrowable)
-                finalSpread += 0.2f;
-
-            shootDirection.x += Random.Range(-finalSpread, finalSpread);
-            shootDirection.y += Random.Range(-finalSpread, finalSpread);
-
-            Vector3 currentRayOrigin = fpsCamera.transform.position + fpsCamera.transform.forward * 0.5f;
-            Vector3 finalTargetPoint = currentRayOrigin + shootDirection * range;
-            float currentDamage = damage;
-
-            for (int p = 0; p < maxPenetrations; p++)
-            {
-                if (Physics.Raycast(currentRayOrigin, shootDirection, out RaycastHit hit, range))
-                {
-                    hitSomething = true;
-                    finalTargetPoint = hit.point;
-
-                    Enemy enemy = hit.transform.GetComponentInParent<Enemy>();
-                    ExplosiveBarrel barrel = hit.transform.GetComponentInParent<ExplosiveBarrel>();
-                    DestructibleDoor door = hit.transform.GetComponentInParent<DestructibleDoor>();
-
-                    if (enemy != null)
-                    {
-                        if (isShotgun)
-                        {
-                            float distance = Vector3.Distance(fpsCamera.transform.position, hit.point);
-                            if (distance > 10f) currentDamage = currentDamage * (10f / distance);
-                        }
-                        enemy.TakeDamage(currentDamage);
-                        if (bloodPrefab != null) Instantiate(bloodPrefab, hit.point, Quaternion.LookRotation(hit.normal));
-                        if (hitmarkerSound != null) audioSource.PlayOneShot(hitmarkerSound, 0.7f);
-                        currentDamage *= 0.6f;
-                    }
-                    else if (barrel != null)
-                    {
-                        barrel.TakeDamage(currentDamage, hit.point);
-                        if (impactEffect != null && !isMelee) Instantiate(impactEffect, hit.point + hit.normal * 0.001f, Quaternion.LookRotation(hit.normal));
-                        break;
-                    }
-                    else if (door != null)
-                    {
-                        string weaponType = isShotgun ? "shotgun" : (isMelee ? "melee" : (isThrowable ? "throwable" : (isSniper ? "sniper" : "rifle")));
-                        door.TakeDamage(hit.point, shootDirection, weaponType);
-                        currentDamage *= 0.8f;
-                    }
-                    else
-                    {
-                        if (impactEffect != null && !isMelee) Instantiate(impactEffect, hit.point + hit.normal * 0.001f, Quaternion.LookRotation(hit.normal));
-                        break;
-                    }
-
-                    currentRayOrigin = hit.point + shootDirection * 0.2f;
-                }
-                else break;
-            }
-
-            if (tracerPrefab != null && firePoint != null && !isMelee)
-            {
-                GameObject tracer = Instantiate(tracerPrefab, firePoint.position, Quaternion.identity);
-                LineRenderer lr = tracer.GetComponent<LineRenderer>();
-                if (lr != null)
-                {
-                    lr.SetPosition(0, firePoint.position);
-                    lr.SetPosition(1, finalTargetPoint);
-                }
-                Destroy(tracer, 0.05f);
-            }
-        }
-
-        if (isMelee && audioSource != null)
-        {
-            audioSource.pitch = soundPitch;
-            if (hitSomething && meleeHitSound != null) audioSource.PlayOneShot(meleeHitSound);
-            else if (!hitSomething && meleeMissSound != null) audioSource.PlayOneShot(meleeMissSound);
-        }
-    }
-
-    IEnumerator ThrowRoutine()
-    {
-        GameObject proj = Instantiate(projectilePrefab, fpsCamera.transform.position + fpsCamera.transform.forward * 1.3f, fpsCamera.transform.rotation);
-        Collider projCollider = proj.GetComponent<Collider>();
-        CharacterController playerCC = _player.GetComponent<CharacterController>();
-
-        if (projCollider != null && playerCC != null) Physics.IgnoreCollision(projCollider, playerCC);
-
-        Rigidbody rb = proj.GetComponent<Rigidbody>();
-        if (rb != null)
-        {
-            rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
-            rb.AddForce(fpsCamera.transform.forward * throwForce, ForceMode.Impulse);
-        }
-
-        SetWeaponVisible(false);
-        yield return new WaitForSeconds(fireRate);
-        if (currentAmmo > 0 && !isReloading) SetWeaponVisible(true);
     }
 
     void SetWeaponVisible(bool state)
