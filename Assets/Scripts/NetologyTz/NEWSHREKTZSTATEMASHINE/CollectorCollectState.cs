@@ -39,7 +39,7 @@ public class CollectorCollectState : ICollectorState
 
                 ai.transform.LookAt(new Vector3(ai.targetCube.transform.position.x, ai.transform.position.y, ai.targetCube.transform.position.z));
 
-                ai.animator.SetTrigger("RiflePunch");
+                ai.animator.SetTrigger("Melee");
                 _punchTimer = 1.5f;
             }
         }
