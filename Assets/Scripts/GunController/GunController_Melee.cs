@@ -50,16 +50,13 @@ public partial class GunController
 
         if (isHeavy)
         {
-            float originalDamage = damage;
-            damage *= heavyDamageMultiplier;
-            HitScanShoot();
-            damage = originalDamage;
+            HitScanShoot(heavyDamageMultiplier);
 
             if (_player != null) _player.StartCameraShake(0.4f, 0.2f);
         }
         else
         {
-            HitScanShoot();
+            HitScanShoot(1f);
         }
 
         _isMeleeAttacking = false;

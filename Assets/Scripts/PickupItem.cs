@@ -64,14 +64,15 @@ public class PickupItem : MonoBehaviour
                 {
                     foreach (GunController gun in player.weapons)
                     {
-                        if (gun == null) continue;
+                        if (gun == null || gun.weaponData == null) continue;
 
                         bool match = false;
+                        WeaponType wType = gun.weaponData.weaponType;
 
-                        if (ammoCategory == AmmoCategory.Rifle && !gun.isShotgun && !gun.isSniper && !gun.isThrowable && !gun.isMelee) match = true;
-                        else if (ammoCategory == AmmoCategory.Shotgun && gun.isShotgun) match = true;
-                        else if (ammoCategory == AmmoCategory.Sniper && gun.isSniper) match = true;
-                        else if (ammoCategory == AmmoCategory.Throwable && gun.isThrowable) match = true;
+                        if (ammoCategory == AmmoCategory.Rifle && (wType == WeaponType.Rifle || wType == WeaponType.Pistol)) match = true;
+                        else if (ammoCategory == AmmoCategory.Shotgun && wType == WeaponType.Shotgun) match = true;
+                        else if (ammoCategory == AmmoCategory.Sniper && wType == WeaponType.Sniper) match = true;
+                        else if (ammoCategory == AmmoCategory.Throwable && wType == WeaponType.Throwable) match = true;
 
                         if (match)
                         {

@@ -4,17 +4,12 @@ using UnityEngine;
 
 public partial class GunController : MonoBehaviour
 {
-    [Header("Тип оружия (Weapon Type)")]
-    public bool isMelee = false;
-    public bool isAutomatic = false;
-    public bool isShotgun = false;
-    public bool isSniper = false;
-    public bool isThrowable = false;
-
-    [Header("Характеристики стрельбы (Stats)")]
-    public float damage = 10f;
-    public float range = 100f;
-    public float fireRate = 0.5f;
+    public bool isMelee => weaponData != null && weaponData.weaponType == WeaponType.Melee;
+    public bool isThrowable => weaponData != null && weaponData.weaponType == WeaponType.Throwable;
+    public bool isAutomatic => weaponData != null && weaponData.isAutomatic;
+    public float fireRate => weaponData != null ? weaponData.fireRate : 0.5f;
+    public int magSize => weaponData != null ? weaponData.magSize : 30;
+    public float damage => weaponData != null ? weaponData.damage : 10f;
 
     [Header("Прицеливание (ADS)")]
     public Vector3 normalLocalPosition;
@@ -45,7 +40,6 @@ public partial class GunController : MonoBehaviour
     public Vector3 meleeWalkCombo2Rot;
 
     [Header("2.5 Ожидание комбо (Combo Wait Pose)")]
-    [Tooltip("Поза, в которой зависает катана между первым и вторым ударом")]
     public Vector3 meleeComboWaitPos;
     public Vector3 meleeComboWaitRot;
 
@@ -83,23 +77,14 @@ public partial class GunController : MonoBehaviour
     public Vector3 sprintPosOffset = new Vector3(0.15f, -0.1f, 0.05f);
     public Vector3 sprintRotOffset = new Vector3(25f, -30f, 15f);
 
-    [Header("Боеприпасы (Ammo & Reload)")]
-    public int magSize = 30;
+    [Header("Боеприпасы (Ammo System)")]
     public int totalAmmo = 90;
     public int currentAmmo;
-    public float reloadTime = 2f;
     public bool autoReload = true;
     private bool isReloading = false;
 
-    [Header("Отдача и Разброс (Recoil & Spread)")]
-    public float recoilKickback = 0.2f;
-    public float recoilRotation = 8f;
+    [Header("Отдача и Разброс (Runtime)")]
     public float recoilRecoverySpeed = 6f;
-    public float cameraRecoilUp = 1.5f;
-    public float cameraRecoilSide = 0.5f;
-    public float baseSpread = 0.02f;
-    public float maxSpread = 0.15f;
-    public float spreadIncrease = 0.02f;
     private float _currentSpread = 0f;
 
     [Header("Защита от стен и пола (Avoidance)")]
@@ -107,35 +92,15 @@ public partial class GunController : MonoBehaviour
     public float floorCheckDist = 0.3f;
     public LayerMask obstacleMask = ~0;
 
-    [Header("Эффекты и Звуки")]
+    [Header("Ссылки (Обязательно)")]
     public AudioSource audioSource;
-    [Range(0.5f, 1.5f)] public float soundPitch = 1f;
-    public AudioClip shootSound;
-    public AudioClip reloadSound;
-    public AudioClip boltSound;
-    public AudioClip meleeHitSound;
-    public AudioClip meleeMissSound;
-    public AudioClip hitmarkerSound;
-
     public Transform firePoint;
-    public GameObject muzzleFlashPrefab;
-    public GameObject tracerPrefab;
-    public GameObject impactEffect;
-    public GameObject bloodPrefab;
+    public Camera fpsCamera;
 
-    [Header("Гильзы (Casings)")]
+    [Header("Гильзы (Pool Settings)")]
     public Transform casingEjectPoint;
-    public GameObject casingPrefab;
-    public float casingEjectForce = 5f;
     public int maxCasingsPool = 40;
     private Queue<GameObject> _casingPool = new Queue<GameObject>();
-
-    [Header("Специфичные (Specific)")]
-    public int shotgunPellets = 5;
-    public GameObject projectilePrefab;
-    public float throwForce = 15f;
-    public int maxPenetrations = 1;
-    public Camera fpsCamera;
 
     private float _nextFireTime = 0f;
     private PlayerController _player;
@@ -248,8 +213,8 @@ public partial class GunController : MonoBehaviour
                             ExplosiveBarrel b = h.GetComponentInParent<ExplosiveBarrel>();
                             if (b != null) { b.TakeDamage(damage * 0.5f, h.transform.position); hitAnyone = true; }
                         }
-                        if (hitAnyone && audioSource != null && meleeHitSound != null)
-                            audioSource.PlayOneShot(meleeHitSound, 0.4f);
+                        if (hitAnyone && audioSource != null && weaponData != null && weaponData.meleeHitSound != null)
+                            audioSource.PlayOneShot(weaponData.meleeHitSound, 0.4f);
                     }
                 }
                 else _isMeleeMeatgrinder = false;

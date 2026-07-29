@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Zenject;
 
 public class TurretController : MonoBehaviour
 {
@@ -68,10 +69,15 @@ public class TurretController : MonoBehaviour
     private float nextFireTime = 0f;
     private float _mountTime = 0f;
 
+    [Inject]
+    public void Construct(EnemyManager manager)
+    {
+        enemyManager = manager;
+    }
+
     void Start()
     {
         currentAmmo = maxAmmo;
-        enemyManager = FindObjectOfType<EnemyManager>();
 
         audioSource = gameObject.AddComponent<AudioSource>();
         audioSource.spatialBlend = 0.4f;

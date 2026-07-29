@@ -15,11 +15,8 @@ public partial class PlayerController
         Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
         if (Physics.Raycast(ray, out RaycastHit hit, 5f))
         {
-            SwingDestructibleDoor swingDoor = hit.collider.GetComponentInParent<SwingDestructibleDoor>();
-            if (swingDoor != null) swingDoor.Interact(hit.point, ray.direction);
-
-            DestructibleDoor oldDoor = hit.collider.GetComponentInParent<DestructibleDoor>();
-            if (oldDoor != null) oldDoor.Interact();
+            DestructibleDoor door = hit.collider.GetComponentInParent<DestructibleDoor>();
+            if (door != null) door.Interact();
 
             TurretController turret = hit.collider.GetComponentInParent<TurretController>();
             if (turret != null && !turret.isAutoTurret) turret.Interact(this);
@@ -60,11 +57,29 @@ public partial class PlayerController
 
     void HandleWeaponSwitching()
     {
-        if (Input.GetKeyDown(KeyCode.Alpha1)) SelectWeapon(0);
-        if (Input.GetKeyDown(KeyCode.Alpha2)) SelectWeapon(1);
-        if (Input.GetKeyDown(KeyCode.Alpha3)) SelectWeapon(2);
-        if (Input.GetKeyDown(KeyCode.Alpha4)) SelectWeapon(3);
-        if (Input.GetKeyDown(KeyCode.Alpha5)) SelectWeapon(4);
+        if (weapons == null || weapons.Length == 0) return;
+
+        for (int i = 0; i < weapons.Length && i < 9; i++)
+        {
+            if (Input.GetKeyDown(KeyCode.Alpha1 + i))
+            {
+                SelectWeapon(i);
+                break;
+            }
+        }
+
+        // Прокрутка колесиком мыши
+        float scroll = Input.GetAxis("Mouse ScrollWheel");
+        if (scroll > 0f) 
+        {
+            int nextIndex = (currentWeaponIndex + 1) % weapons.Length;
+            SelectWeapon(nextIndex);
+        }
+        else if (scroll < 0f) 
+        {
+            int prevIndex = (currentWeaponIndex - 1 + weapons.Length) % weapons.Length;
+            SelectWeapon(prevIndex);
+        }
     }
 
     void SelectWeapon(int index)
