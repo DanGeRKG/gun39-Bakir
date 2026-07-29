@@ -7,7 +7,6 @@ public class DestructibleDoor : MonoBehaviour
     public enum DoorType { SlideUp, Swing }
 
     [Header("ТИП ДВЕРИ")]
-    [Tooltip("Swing - Распашная, SlideUp - Поднимается вверх")]
     public DoorType doorType = DoorType.Swing;
 
     [Header("Настройки сетки")]
@@ -26,8 +25,8 @@ public class DestructibleDoor : MonoBehaviour
     public float maxLineDistanceCells = 10f;
     public int rifleImpactRadius = 1;
     public int shotgunRadius = 4;
-    public int sniperBreakRadius = 6;
-    public int sniperIndentRadius = 9;
+    public float sniperBreakRadius = 6f;
+    public float sniperIndentRadius = 9f;
 
     [Header("Настройки разрушения")]
     public float mechanismBreakThreshold = 0.3f;
@@ -70,8 +69,12 @@ public class DestructibleDoor : MonoBehaviour
     private bool[,] _visited;
     private Queue<Vector2Int> _queue;
     private bool _needsStructuralCheck = false;
+
     private Vector3 _lastHitDirection;
+    private Vector3 _lastHitPoint;
     private float _currentPushZ;
+
+    private GameObject _templateCube;
 
     void Start()
     {
@@ -126,7 +129,7 @@ public class DestructibleDoor : MonoBehaviour
 
         if (_needsStructuralCheck && !_isDestroyed)
         {
-            CheckFloatingChunks(_lastHitDirection);
+            CheckFloatingChunks(_lastHitDirection, _lastHitPoint);
             CheckZoneColliders();
             _needsStructuralCheck = false;
         }
@@ -171,19 +174,19 @@ public class DestructibleDoor : MonoBehaviour
             float normX = localHit.x / doorWidth;
             float normY = (localHit.y + doorHeight / 2f) / doorHeight;
 
-            if (normY < 0.25f) 
+            if (normY < 0.25f)
             {
                 _currentState = DoorState.Kicked;
                 _targetRotation = _closedRotation * Quaternion.Euler(0, kickedAngle * _currentDirMultiplier, 0);
                 if (kickSound != null) _audioSource.PlayOneShot(kickSound);
             }
-            else if (normY > 0.45f && normY < 0.55f && normX > 0.7f) 
+            else if (normY > 0.45f && normY < 0.55f && normX > 0.7f)
             {
                 _currentState = (_currentState == DoorState.Peek) ? DoorState.Closed : DoorState.Peek;
                 _targetRotation = (_currentState == DoorState.Peek) ? _closedRotation * Quaternion.Euler(0, peekAngle * _currentDirMultiplier, 0) : _closedRotation;
                 if (doorSound != null) _audioSource.PlayOneShot(doorSound);
             }
-            else 
+            else
             {
                 ToggleSwingDoor();
             }
@@ -207,9 +210,12 @@ public class DestructibleDoor : MonoBehaviour
         for (int zDir = -1; zDir <= 1; zDir += 2)
         {
             GameObject handle = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            Destroy(handle.GetComponent<BoxCollider>());
-            if (handleMaterial != null) handle.GetComponent<MeshRenderer>().material = handleMaterial;
-            else if (cubeMaterial != null) handle.GetComponent<MeshRenderer>().material = cubeMaterial;
+            DestroyImmediate(handle.GetComponent<BoxCollider>());
+
+            MeshRenderer mr = handle.GetComponent<MeshRenderer>();
+            if (handleMaterial != null) mr.sharedMaterial = handleMaterial;
+            else if (cubeMaterial != null) mr.sharedMaterial = cubeMaterial;
+
             handle.transform.SetParent(transform);
             float cellW = doorWidth / gridWidth;
             float cellH = doorHeight / gridHeight;
@@ -221,12 +227,13 @@ public class DestructibleDoor : MonoBehaviour
     void CreateFakeShadow()
     {
         GameObject shadowCaster = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        DestroyImmediate(shadowCaster.GetComponent<BoxCollider>());
+
         shadowCaster.transform.SetParent(transform);
         shadowCaster.transform.localPosition = new Vector3(doorWidth / 2f, 0, 0);
         shadowCaster.transform.localScale = new Vector3(doorWidth, doorHeight, doorThickness);
         MeshRenderer smr = shadowCaster.GetComponent<MeshRenderer>();
         smr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly;
-        Destroy(shadowCaster.GetComponent<BoxCollider>());
     }
 
     void GenerateDoor()
@@ -235,22 +242,64 @@ public class DestructibleDoor : MonoBehaviour
         _indentStatus = new int[gridWidth, gridHeight];
         float cellW = doorWidth / gridWidth;
         float cellH = doorHeight / gridHeight;
+
+        _templateCube = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        DestroyImmediate(_templateCube.GetComponent<BoxCollider>());
+
+        MeshRenderer templateMr = _templateCube.GetComponent<MeshRenderer>();
+        if (cubeMaterial != null) templateMr.sharedMaterial = cubeMaterial;
+
+        templateMr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        templateMr.receiveShadows = false;
+        _templateCube.SetActive(false);
+
         for (int x = 0; x < gridWidth; x++)
         {
             for (int y = 0; y < gridHeight; y++)
             {
-                GameObject cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                Destroy(cube.GetComponent<BoxCollider>());
-                MeshRenderer mr = cube.GetComponent<MeshRenderer>();
-                if (cubeMaterial != null) mr.material = cubeMaterial;
-                mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-                mr.receiveShadows = false;
-                cube.transform.SetParent(transform);
+                GameObject cube = Instantiate(_templateCube, transform);
+                cube.SetActive(true);
                 cube.transform.localScale = new Vector3(cellW, cellH, doorThickness);
-
                 cube.transform.localPosition = new Vector3((x * cellW) + (cellW / 2f), (y * cellH) - (doorHeight / 2f) + (cellH / 2f), 0f);
                 _cubes[x, y] = cube;
             }
+        }
+    }
+
+    void SpawnFakeDebris(Vector3 hitPoint, Vector3 hitDirection, string weaponType)
+    {
+        if (_templateCube == null) return;
+
+        int count = weaponType == "shotgun" ? 6 : (weaponType == "sniper" ? 8 : 3);
+
+        for (int i = 0; i < count; i++)
+        {
+            Vector3 randomOffset = Random.insideUnitSphere * 0.1f;
+            GameObject fake = Instantiate(_templateCube, hitPoint + randomOffset, Random.rotation);
+            fake.SetActive(true);
+
+            float scaleBase = (doorWidth / gridWidth) * Random.Range(0.4f, 0.9f);
+            fake.transform.localScale = new Vector3(scaleBase, scaleBase, doorThickness * 0.5f);
+
+            BoxCollider col = fake.AddComponent<BoxCollider>();
+            Rigidbody rb = fake.AddComponent<Rigidbody>();
+
+            rb.mass = 0.05f;
+            rb.drag = 0.1f;
+            rb.angularDrag = 0.2f;
+            rb.collisionDetectionMode = CollisionDetectionMode.Continuous;
+
+            float push = Random.Range(1f, 4f);
+            float explosion = Random.Range(5f, 15f);
+
+            float dirMult = (Random.value > 0.4f) ? 1f : -0.8f; 
+            Vector3 finalPush = (hitDirection * (push * dirMult)) + (Vector3.up * Random.Range(1f, 2.5f));
+
+            rb.AddForce(finalPush, ForceMode.Impulse);
+            rb.AddExplosionForce(explosion, hitPoint + hitDirection * 0.05f, 1.5f, 0.2f, ForceMode.Impulse);
+            rb.AddTorque(Random.insideUnitSphere * push, ForceMode.Impulse);
+
+            Destroy(fake, Random.Range(1.5f, 3f));
         }
     }
 
@@ -261,6 +310,8 @@ public class DestructibleDoor : MonoBehaviour
         float dotProduct = Vector3.Dot(transform.forward, hitDirection);
         _currentPushZ = (dotProduct > 0) ? indentDepth : -indentDepth;
 
+        float angleFactor = Mathf.Abs(dotProduct);
+
         Vector3 localHit = transform.InverseTransformPoint(hitPoint);
         float normX = localHit.x / doorWidth;
         float normY = (localHit.y + doorHeight / 2f) / doorHeight;
@@ -268,11 +319,14 @@ public class DestructibleDoor : MonoBehaviour
         int hitX = Mathf.Clamp(Mathf.FloorToInt(normX * gridWidth), 0, gridWidth - 1);
         int hitY = Mathf.Clamp(Mathf.FloorToInt(normY * gridHeight), 0, gridHeight - 1);
 
-        if (weaponType == "sniper") HandleSniperHit(hitX, hitY, hitDirection, hitPoint);
-        else if (weaponType == "shotgun") HandleShotgunHit(hitX, hitY, hitDirection, hitPoint);
-        else HandleRifleHit(hitX, hitY, hitDirection, hitPoint);
+        if (weaponType == "sniper") HandleSniperHit(hitX, hitY, hitDirection, hitPoint, angleFactor);
+        else if (weaponType == "shotgun") HandleShotgunHit(hitX, hitY, hitDirection, hitPoint, angleFactor);
+        else HandleRifleHit(hitX, hitY, hitDirection, hitPoint, angleFactor);
+
+        SpawnFakeDebris(hitPoint, hitDirection, weaponType);
 
         _lastHitDirection = hitDirection;
+        _lastHitPoint = hitPoint;
         _needsStructuralCheck = true;
     }
 
@@ -285,27 +339,33 @@ public class DestructibleDoor : MonoBehaviour
         }
     }
 
-    void HandleRifleHit(int hitX, int hitY, Vector3 hitDirection, Vector3 worldHitPoint)
+    void HandleRifleHit(int hitX, int hitY, Vector3 hitDirection, Vector3 worldHitPoint, float angleFactor)
     {
         Vector2Int currentHit = new Vector2Int(hitX, hitY);
         IndentArea(hitX, hitY, rifleImpactRadius);
+
         List<Vector2Int> bestCluster = null;
-        float minDist = maxLineDistanceCells;
+        float minDist = maxLineDistanceCells * Mathf.Clamp(angleFactor + 0.3f, 0.4f, 1f);
+
         foreach (var cluster in _hitClusters)
         {
             Vector2Int lastHitInCluster = cluster[cluster.Count - 1];
             float dist = Vector2.Distance(lastHitInCluster, currentHit);
             if (dist <= minDist) { minDist = dist; bestCluster = cluster; }
         }
+
         if (bestCluster != null)
         {
             IndentLine(bestCluster[bestCluster.Count - 1], currentHit);
             bestCluster.Add(currentHit);
-            if (bestCluster.Count >= hitsToBreak)
+
+            int requiredHits = angleFactor < 0.3f ? hitsToBreak + 3 : hitsToBreak;
+
+            if (bestCluster.Count >= requiredHits)
             {
                 GameObject chunk = StartChunk();
-                BreakPolygon(bestCluster, hitDirection, chunk);
-                EndChunk(chunk, hitDirection);
+                BreakPolygon(bestCluster, chunk);
+                EndChunk(chunk, hitDirection, worldHitPoint, "rifle");
                 PlayBreakEffect(worldHitPoint);
                 _hitClusters.Remove(bestCluster);
             }
@@ -332,40 +392,134 @@ public class DestructibleDoor : MonoBehaviour
         }
     }
 
-    void HandleShotgunHit(int hitX, int hitY, Vector3 hitDirection, Vector3 worldHitPoint)
+    void HandleShotgunHit(int hitX, int hitY, Vector3 hitDirection, Vector3 worldHitPoint, float angleFactor)
     {
-        GameObject chunk = StartChunk();
+        int numChunks = 7;
+        GameObject[] chunks = new GameObject[numChunks];
+        for (int i = 0; i < numChunks; i++) chunks[i] = StartChunk();
+
         bool brokeSomething = false;
+        float effRadius = shotgunRadius * Mathf.Clamp(angleFactor + 0.2f, 0.5f, 1f);
+
         for (int x = hitX - shotgunRadius; x <= hitX + shotgunRadius; x++)
         {
             for (int y = hitY - shotgunRadius; y <= hitY + shotgunRadius; y++)
             {
                 if (x < 0 || x >= gridWidth || y < 0 || y >= gridHeight) continue;
-                if ((x - hitX) * (x - hitX) + (y - hitY) * (y - hitY) > shotgunRadius * shotgunRadius) continue;
-                if (_indentStatus[x, y] == 1) { BreakCube(x, y, chunk); brokeSomething = true; }
+
+                float distSq = (x - hitX) * (x - hitX) + (y - hitY) * (y - hitY);
+                if (distSq > effRadius * effRadius) continue;
+
+                if (_indentStatus[x, y] == 1)
+                {
+                    int chunkIdx = (Random.value > 0.3f)
+                        ? ((x > hitX ? 1 : 0) + (y > hitY ? 2 : 0))
+                        : Random.Range(4, numChunks);
+
+                    BreakCube(x, y, chunks[chunkIdx]);
+                    brokeSomething = true;
+                }
                 else if (_indentStatus[x, y] == 0) IndentCube(x, y);
             }
         }
-        EndChunk(chunk, hitDirection);
+
+        foreach (var chunk in chunks) EndChunk(chunk, hitDirection, worldHitPoint, "shotgun");
         if (brokeSomething) PlayBreakEffect(worldHitPoint);
     }
 
-    void HandleSniperHit(int hitX, int hitY, Vector3 hitDirection, Vector3 worldHitPoint)
+    void HandleSniperHit(int hitX, int hitY, Vector3 hitDirection, Vector3 worldHitPoint, float angleFactor)
     {
-        GameObject chunk = StartChunk();
+        int numChunks = 8;
+        GameObject[] chunks = new GameObject[numChunks];
+        for (int i = 0; i < numChunks; i++) chunks[i] = StartChunk();
+
         bool brokeSomething = false;
-        for (int x = hitX - sniperIndentRadius; x <= hitX + sniperIndentRadius; x++)
+
+        float effBreak = sniperBreakRadius * Mathf.Clamp(angleFactor + 0.3f, 0.5f, 1f);
+        float effIndent = sniperIndentRadius * Mathf.Clamp(angleFactor + 0.3f, 0.5f, 1f);
+        int checkRadius = Mathf.CeilToInt(effIndent) + 2;
+
+        for (int x = hitX - checkRadius; x <= hitX + checkRadius; x++)
         {
-            for (int y = hitY - sniperIndentRadius; y <= hitY + sniperIndentRadius; y++)
+            for (int y = hitY - checkRadius; y <= hitY + checkRadius; y++)
             {
                 if (x < 0 || x >= gridWidth || y < 0 || y >= gridHeight) continue;
-                int distSq = (x - hitX) * (x - hitX) + (y - hitY) * (y - hitY);
-                if (distSq <= sniperBreakRadius * sniperBreakRadius) { BreakCube(x, y, chunk); brokeSomething = true; }
-                else if (distSq <= sniperIndentRadius * sniperIndentRadius) IndentCube(x, y);
+
+                float dist = Vector2.Distance(new Vector2(x, y), new Vector2(hitX, hitY));
+                float jaggedLimit = effBreak + Random.Range(-1.5f, 1.5f);
+
+                if (dist <= jaggedLimit)
+                {
+                    int chunkIdx = (Random.value > 0.3f)
+                        ? ((x > hitX ? 1 : 0) + (y > hitY ? 2 : 0))
+                        : Random.Range(4, numChunks);
+
+                    BreakCube(x, y, chunks[chunkIdx]);
+                    brokeSomething = true;
+                }
+                else if (dist <= effIndent)
+                {
+                    IndentCube(x, y);
+                }
             }
         }
-        EndChunk(chunk, hitDirection);
+
+        foreach (var chunk in chunks) EndChunk(chunk, hitDirection, worldHitPoint, "sniper");
         if (brokeSomething) PlayBreakEffect(worldHitPoint);
+    }
+
+    void EndChunk(GameObject chunk, Vector3 hitDirection, Vector3 hitPoint, string weaponType)
+    {
+        int childCount = chunk.transform.childCount;
+        if (childCount == 0) { Destroy(chunk); return; }
+
+        Bounds bounds = new Bounds(chunk.transform.GetChild(0).localPosition, Vector3.zero);
+        for (int i = 0; i < childCount; i++) bounds.Encapsulate(chunk.transform.GetChild(i).localPosition);
+
+        BoxCollider chunkCollider = chunk.AddComponent<BoxCollider>();
+        chunkCollider.center = bounds.center;
+        chunkCollider.size = bounds.size;
+
+        Rigidbody rb = chunk.AddComponent<Rigidbody>();
+
+        rb.mass = Mathf.Clamp(childCount * 0.05f, 0.1f, 2f);
+
+        rb.drag = 0.1f;
+        rb.angularDrag = 0.1f;
+        rb.collisionDetectionMode = CollisionDetectionMode.Continuous;
+
+        float pushForce = 2f;
+        float explosionForce = 8f;
+        float explosionRadius = 2f;
+
+        if (weaponType == "shotgun")
+        {
+            pushForce = 4f;
+            explosionForce = 15f;
+            explosionRadius = 3f;
+        }
+        else if (weaponType == "sniper")
+        {
+            pushForce = 6f;
+            explosionForce = 25f;
+            explosionRadius = 4f;
+        }
+        else if (weaponType == "gravity")
+        {
+            pushForce = 0.5f;
+            explosionForce = 2f;
+            explosionRadius = 1f;
+        }
+
+        float directionMultiplier = (Random.value > 0.2f) ? 1f : -0.5f;
+        Vector3 explosionCenter = hitPoint + hitDirection * 0.1f;
+        Vector3 finalPush = (hitDirection * (pushForce * directionMultiplier)) + (Vector3.up * 1.5f);
+
+        rb.AddForce(finalPush, ForceMode.Impulse);
+        rb.AddExplosionForce(explosionForce, explosionCenter, explosionRadius, 0.5f, ForceMode.Impulse);
+        rb.AddTorque(Random.insideUnitSphere * pushForce, ForceMode.Impulse);
+
+        Destroy(chunk, chunkLifetime);
     }
 
     void IndentCube(int x, int y)
@@ -396,12 +550,13 @@ public class DestructibleDoor : MonoBehaviour
         }
     }
 
-    void BreakPolygon(List<Vector2Int> points, Vector3 hitDirection, GameObject chunk)
+    void BreakPolygon(List<Vector2Int> points, GameObject chunk)
     {
         Vector2 centroid = Vector2.zero;
         foreach (var p in points) centroid += p;
         centroid /= points.Count;
         points.Sort((a, b) => Mathf.Atan2(a.y - centroid.y, a.x - centroid.x).CompareTo(Mathf.Atan2(b.y - centroid.y, b.x - centroid.x)));
+
         int minX = gridWidth, maxX = 0, minY = gridHeight, maxY = 0;
         foreach (var p in points)
         {
@@ -410,10 +565,12 @@ public class DestructibleDoor : MonoBehaviour
             if (p.y < minY) minY = p.y;
             if (p.y > maxY) maxY = p.y;
         }
+
         minX = Mathf.Clamp(minX, 0, gridWidth - 1);
         maxX = Mathf.Clamp(maxX, 0, gridWidth - 1);
         minY = Mathf.Clamp(minY, 0, gridHeight - 1);
         maxY = Mathf.Clamp(maxY, 0, gridHeight - 1);
+
         for (int x = minX; x <= maxX; x++)
         {
             for (int y = minY; y <= maxY; y++)
@@ -433,7 +590,7 @@ public class DestructibleDoor : MonoBehaviour
         return inside;
     }
 
-    void CheckFloatingChunks(Vector3 hitDirection)
+    void CheckFloatingChunks(Vector3 hitDirection, Vector3 hitPoint)
     {
         System.Array.Clear(_visited, 0, _visited.Length);
         _queue.Clear();
@@ -489,7 +646,7 @@ public class DestructibleDoor : MonoBehaviour
 
         if (hasFloating)
         {
-            EndChunk(floatingChunk, hitDirection * 0.5f);
+            EndChunk(floatingChunk, hitDirection, hitPoint, "gravity");
             PlayBreakEffect(floatingChunk.transform.position);
         }
         else Destroy(floatingChunk);
@@ -513,22 +670,6 @@ public class DestructibleDoor : MonoBehaviour
         if (y < gridHeight / 3) _brokenBottom++;
         else if (y < (gridHeight / 3) * 2) _brokenMid++;
         else _brokenTop++;
-    }
-
-    void EndChunk(GameObject chunk, Vector3 hitDirection)
-    {
-        int childCount = chunk.transform.childCount;
-        if (childCount == 0) { Destroy(chunk); return; }
-        Bounds bounds = new Bounds(chunk.transform.GetChild(0).localPosition, Vector3.zero);
-        for (int i = 0; i < childCount; i++) bounds.Encapsulate(chunk.transform.GetChild(i).localPosition);
-        BoxCollider chunkCollider = chunk.AddComponent<BoxCollider>();
-        chunkCollider.center = bounds.center;
-        chunkCollider.size = bounds.size;
-        Rigidbody rb = chunk.AddComponent<Rigidbody>();
-        rb.mass = childCount * 0.1f;
-        rb.AddForce(hitDirection * 2f + Vector3.down * 1.5f, ForceMode.Impulse);
-        rb.AddTorque(Random.insideUnitSphere * 5f);
-        Destroy(chunk, chunkLifetime);
     }
 
     void CheckZoneColliders()

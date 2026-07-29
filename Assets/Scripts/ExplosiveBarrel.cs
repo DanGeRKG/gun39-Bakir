@@ -1,4 +1,5 @@
 using UnityEngine;
+using Zenject;
 
 public class ExplosiveBarrel : MonoBehaviour
 {
@@ -32,6 +33,16 @@ public class ExplosiveBarrel : MonoBehaviour
     public AudioClip explosionSound;
 
     private bool isExploded = false;
+
+    private static readonly Collider[] _hitBuffer = new Collider[32];
+
+    private PlayerController _player;
+
+    [Inject]
+    public void Construct(PlayerController player)
+    {
+        _player = player;
+    }
 
     void Start()
     {
@@ -123,24 +134,26 @@ public class ExplosiveBarrel : MonoBehaviour
         if (explosionVFX != null) Instantiate(explosionVFX, transform.position, Quaternion.identity);
         PlayLoudSound(explosionSound);
 
-        Collider[] colliders = Physics.OverlapSphere(transform.position, knockbackRadius);
-        foreach (Collider hit in colliders)
+        int hitCount = Physics.OverlapSphereNonAlloc(transform.position, knockbackRadius, _hitBuffer);
+        for (int i = 0; i < hitCount; i++)
         {
+            Collider hit = _hitBuffer[i];
+            if (hit == null) continue;
+
             Enemy enemy = hit.GetComponent<Enemy>();
             if (enemy != null) enemy.TakeDamage(explosionDamage);
         }
 
-        PlayerController player = FindObjectOfType<PlayerController>();
-        if (player != null)
+        if (_player != null)
         {
-            float distanceToPlayer = Vector3.Distance(transform.position, player.transform.position);
+            float distanceToPlayer = Vector3.Distance(transform.position, _player.transform.position);
 
             if (distanceToPlayer <= weakShakeRadius)
             {
                 bool isKnockback = distanceToPlayer <= knockbackRadius;
-                if (isKnockback) player.TakeDamage(explosionDamage / 2f);
+                if (isKnockback) _player.TakeDamage(explosionDamage / 2f);
 
-                player.ApplyExplosionImpact(transform.position, distanceToPlayer, weakShakeRadius, isKnockback, pushForceHorizontal, pushForceVertical);
+                _player.ApplyExplosionImpact(transform.position, distanceToPlayer, weakShakeRadius, isKnockback, pushForceHorizontal, pushForceVertical);
             }
         }
 
