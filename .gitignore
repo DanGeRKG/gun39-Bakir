@@ -1,0 +1,11 @@
+## Папки сборки .NET
+bin/
+obj/
+
+## Visual Studio
+.vs/
+*.user
+*.suo
+
+## Данные сохранений 
+SaveData/
