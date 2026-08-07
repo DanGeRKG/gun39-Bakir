@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02d25cf13099bd34585ede8b325ecb10, type: 3}
+  m_Name: Shotgun_BenelliM4Data
+  m_EditorClassIdentifier: 
+  weaponName: BenelliM4
+  weaponType: 2
+  isAutomatic: 0
+  damage: 9
+  fireRate: 0.5
+  range: 50
+  magSize: 6
+  reloadTime: 0.7
+  maxPenetrations: 1
+  shotgunPellets: 8
+  projectilePrefab: {fileID: 0}
+  throwForce: 15
+  baseSpread: 0.02
+  maxSpread: 0.1
+  spreadIncrease: 0.01
+  recoilKickback: 0.1
+  recoilRotation: 5
+  cameraRecoilUp: 1
+  cameraRecoilSide: 0.3
+  shootSound: {fileID: 8300000, guid: b2d159f7e00d44d9bbc2d50a0c4fef59, type: 3}
+  reloadSound: {fileID: 8300000, guid: e0c70bed5c1a4443083a81de5648c7d5, type: 3}
+  boltSound: {fileID: 0}
+  hitmarkerSound: {fileID: 0}
+  meleeHitSound: {fileID: 0}
+  meleeMissSound: {fileID: 0}
+  soundPitch: 1
+  muzzleFlashPrefab: {fileID: 100006, guid: c888f0c922d622147bbdbe2ca794142b, type: 3}
+  tracerPrefab: {fileID: 4072780586026208187, guid: db763adfe6d0bfb40aa67b50132c2369, type: 3}
+  impactEffect: {fileID: 100002, guid: d39ab699aa314a147969fd483aa55205, type: 3}
+  bloodPrefab: {fileID: 0}
+  casingPrefab: {fileID: 8534826096046287060, guid: 5c33e4fcf30e571479030585cdeac960, type: 3}
+  casingEjectForce: 5

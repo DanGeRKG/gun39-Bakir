@@ -1,0 +1,249 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &620338918809969462
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4948988969413717547}
+  - component: {fileID: 8674193960989162586}
+  - component: {fileID: 3150628003047112275}
+  - component: {fileID: 2517824409923832285}
+  - component: {fileID: 1815613801088895410}
+  m_Layer: 0
+  m_Name: katana
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4948988969413717547
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 620338918809969462}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.06525361, y: 0.67129654, z: 0.7382969, w: -0.0045453007}
+  m_LocalPosition: {x: 0.472, y: 0.027, z: 0.677}
+  m_LocalScale: {x: 0.0366767, y: 0.036676705, z: 0.016981691}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: -82.669, y: 405.014, z: -219.345}
+--- !u!33 &8674193960989162586
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 620338918809969462}
+  m_Mesh: {fileID: 4300000, guid: df515fe1248a5234b8c83771ea2ea776, type: 3}
+--- !u!23 &3150628003047112275
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 620338918809969462}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 7a86d4fb95b416e43a8b514aec6d3ccc, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &2517824409923832285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 620338918809969462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cea0286a21040ef4f98cdb2cef1d0d5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  normalLocalPosition: {x: 0, y: 0, z: 0}
+  aimLocalPosition: {x: 0, y: 0, z: 0}
+  aimSpeed: 10
+  aimFOV: 60
+  isAiming: 0
+  heavyChargeTimeRequired: 0.5
+  heavyDamageMultiplier: 3
+  meleeSwayMultiplier: 3
+  meleeBobMultiplier: 2.1
+  meleeIdlePos: {x: 0.472, y: 0.027, z: 0.677}
+  meleeIdleRot: {x: -82.6, y: 295.7, z: -219.3}
+  meleeSprintPos: {x: 0, y: 0, z: 0}
+  meleeSprintRot: {x: 0, y: 0, z: 0}
+  meleeWalkCombo1Pos: {x: 0, y: 0, z: 0}
+  meleeWalkCombo1Rot: {x: 0, y: 0, z: 0}
+  meleeWalkCombo2Pos: {x: 0, y: 0, z: 0}
+  meleeWalkCombo2Rot: {x: 0, y: 0, z: 0}
+  meleeComboWaitPos: {x: 0, y: 0, z: 0}
+  meleeComboWaitRot: {x: 0, y: 0, z: 0}
+  meleeSprintCombo1Pos: {x: 0, y: 0, z: 0}
+  meleeSprintCombo1Rot: {x: 0, y: 0, z: 0}
+  meleeSprintCombo2Pos: {x: 0, y: 0, z: 0}
+  meleeSprintCombo2Rot: {x: 0, y: 0, z: 0}
+  meleeChargePos: {x: 0, y: 0, z: 0}
+  meleeChargeRot: {x: 0, y: 0, z: 0}
+  meleeHeavyStrikePos: {x: 0, y: 0, z: 0}
+  meleeHeavyStrikeRot: {x: 0, y: 0, z: 0}
+  meleeSlidePos: {x: 0, y: 0, z: 0}
+  meleeSlideRot: {x: 0, y: 0, z: 0}
+  swayPosAmount: 0.02
+  swayRotAmount: 3
+  swaySmoothness: 23
+  idleBobAmount: 0.005
+  idleBobSpeed: 1.5
+  walkBobAmountPos: 0.09
+  walkBobAmountRot: 3
+  sprintBobMultiplier: 2.5
+  sprintPosOffset: {x: 0.15, y: -0.1, z: 0.05}
+  sprintRotOffset: {x: 25, y: -30, z: 15}
+  totalAmmo: 90
+  currentAmmo: 0
+  autoReload: 1
+  recoilRecoverySpeed: 6
+  weaponLength: 0
+  floorCheckDist: 0.6
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  audioSource: {fileID: 1815613801088895410}
+  firePoint: {fileID: 0}
+  fpsCamera: {fileID: 0}
+  casingEjectPoint: {fileID: 0}
+  maxCasingsPool: 40
+  weaponData: {fileID: 11400000, guid: f0e63576d5bbb304ea85e33a4f5cfd42, type: 2}
+--- !u!82 &1815613801088895410
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 620338918809969462}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4

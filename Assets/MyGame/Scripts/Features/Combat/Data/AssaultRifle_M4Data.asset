@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02d25cf13099bd34585ede8b325ecb10, type: 3}
+  m_Name: AssaultRifle_M4Data
+  m_EditorClassIdentifier: 
+  weaponName: M4
+  weaponType: 1
+  isAutomatic: 1
+  damage: 20
+  fireRate: 0.1
+  range: 100
+  magSize: 30
+  reloadTime: 3
+  maxPenetrations: 1
+  shotgunPellets: 8
+  projectilePrefab: {fileID: 0}
+  throwForce: 15
+  baseSpread: 0.02
+  maxSpread: 0.1
+  spreadIncrease: 0.01
+  recoilKickback: 0.1
+  recoilRotation: 5
+  cameraRecoilUp: 1
+  cameraRecoilSide: 0.3
+  shootSound: {fileID: 8300000, guid: 0dbe91efb8ee94e6695ef0f552d202ce, type: 3}
+  reloadSound: {fileID: 8300000, guid: eb5685b26a6494994af389a3293064e8, type: 3}
+  boltSound: {fileID: 0}
+  hitmarkerSound: {fileID: 8300000, guid: ad08ee1a34599b24e9c65cd421b6ef54, type: 3}
+  meleeHitSound: {fileID: 0}
+  meleeMissSound: {fileID: 0}
+  soundPitch: 1
+  muzzleFlashPrefab: {fileID: 100006, guid: f47cb9d88f4bc6c4bb7441e962c2c1a5, type: 3}
+  tracerPrefab: {fileID: 4072780586026208187, guid: db763adfe6d0bfb40aa67b50132c2369, type: 3}
+  impactEffect: {fileID: 100002, guid: 20b31fcfaed0cb842a56fbbe2419428f, type: 3}
+  bloodPrefab: {fileID: 1962516439210982, guid: 3c657dedc43d33a4987fbf09e6363067, type: 3}
+  casingPrefab: {fileID: 5969974166991564452, guid: 81a0550d8512eee478033099f87b71e6, type: 3}
+  casingEjectForce: 35
