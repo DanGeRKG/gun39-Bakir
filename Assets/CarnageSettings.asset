@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1f3d7a623ad477d857fb2e28b21a585, type: 3}
+  m_Name: CarnageSettings
+  m_EditorClassIdentifier: 
+  <Settings>k__BackingField:
+  - Mult: 1
+    Text: '""'
+    Clip: {fileID: 7400000, guid: 2cc587680b1c2de458308b50a870cfc9, type: 2}
+  - Mult: 1.5
+    Text: '"GOOD!"'
+    Clip: {fileID: 7400000, guid: e34ea2ae3cc668445bcad489fdad744b, type: 2}
+  - Mult: 2
+    Text: '"GREAT!"'
+    Clip: {fileID: 7400000, guid: 1ed7a6d85ed608446b4235996a57d4f6, type: 2}
+  - Mult: 2.5
+    Text: '"AWESOME!"'
+    Clip: {fileID: 7400000, guid: 4ffe1afc44ee95f4fad8fcad8b926594, type: 2}
+  - Mult: 3
+    Text: '"UNSTOPPABLE!"'
+    Clip: {fileID: 7400000, guid: d45af3d7acfaedc41aa7d6c0607e6e9c, type: 2}
+  - Mult: 3.5
+    Text: '"CARNAGE!!!"'
+    Clip: {fileID: 7400000, guid: 85e93fac93c19ee4daa894ed59f8c60b, type: 2}
