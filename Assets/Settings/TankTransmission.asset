@@ -71,8 +71,8 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 400
-      value: 800
+      time: 2013.9886
+      value: 805.86487
       inSlope: 0
       outSlope: 0
       tangentMode: 0
