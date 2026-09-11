@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2916721031804508063}
   - component: {fileID: 211069971369691383}
   - component: {fileID: 3462308505882270732}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: TankFree_Wheel_f_left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26,8 +26,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 610087009212974195}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.000000043711385, y: 1, z: 0.0000000218557, w: 0.00000011920929}
-  m_LocalPosition: {x: 0.82899994, y: -0.5029999, z: -0.49971265}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.826, y: -0.503, z: 0.624}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -94,7 +94,7 @@ GameObject:
   - component: {fileID: 6277593468762824117}
   - component: {fileID: 3196594640346673393}
   - component: {fileID: 4040457923726783377}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: TankFree_Wheel_b_left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -109,8 +109,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1182796919680130002}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.00000008742278, y: 1, z: -0.000000021855701, w: 0.0000000754979}
-  m_LocalPosition: {x: 0.829, y: -0.503, z: 0.624}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.826, y: -0.503, z: -0.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -177,7 +177,7 @@ GameObject:
   - component: {fileID: 887154210904398534}
   - component: {fileID: 192548337351808794}
   - component: {fileID: 2539964836616085188}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: TankFree_Canon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -261,7 +261,7 @@ GameObject:
   - component: {fileID: 8157977011137059720}
   - component: {fileID: 5911113770114152666}
   - component: {fileID: 595730599387775881}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: TankFree_Wheel_f_right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -276,8 +276,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2239661770737658406}
   serializedVersion: 2
-  m_LocalRotation: {x: 1.7112914e-15, y: 1, z: -0.000000021855694, w: 0.0000000754979}
-  m_LocalPosition: {x: -0.8260001, y: -0.50299996, z: -0.49971288}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.8260001, y: -0.50299996, z: 0.624}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -346,7 +346,7 @@ GameObject:
   - component: {fileID: 7279562713030044979}
   - component: {fileID: 1801779499754429006}
   - component: {fileID: 8543409336599935484}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Reload Indicator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -490,7 +490,7 @@ GameObject:
   - component: {fileID: 7362966024596445482}
   - component: {fileID: 3343597338039358121}
   - component: {fileID: 5147351272055021435}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: RightRear
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505,8 +505,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2379965133690574176}
   serializedVersion: 2
-  m_LocalRotation: {x: 1.7112914e-15, y: 1, z: -0.000000021855694, w: 0.0000000754979}
-  m_LocalPosition: {x: -0.8260002, y: -0.38199985, z: 0.6239929}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.829, y: -0.382, z: -0.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -529,7 +529,7 @@ WheelCollider:
   m_SuspensionDistance: 0.3
   m_ForceAppPointDistance: 0
   m_Mass: 20
-  m_WheelDampingRate: 0.25
+  m_WheelDampingRate: 1
   m_ForwardFriction:
     m_ExtremumSlip: 0.4
     m_ExtremumValue: 1
@@ -576,7 +576,7 @@ GameObject:
   - component: {fileID: 2471005533546030134}
   - component: {fileID: 2348905437675877046}
   - component: {fileID: 2349078634515354364}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: SmokeEffect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5184,7 +5184,7 @@ GameObject:
   - component: {fileID: 4103004368836394840}
   - component: {fileID: 5172689933198966393}
   - component: {fileID: 3439507511494872011}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: FirePoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5200,7 +5200,7 @@ Transform:
   m_GameObject: {fileID: 2756130831091525433}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0, y: -0, z: 0.926}
+  m_LocalPosition: {x: 0, y: 0.012, z: 1.008}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5229,7 +5229,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 2100000, guid: 6406afd258213604aa6c50c121d0e1b5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5260,8 +5260,8 @@ LineRenderer:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
-        time: 0
-        value: 1
+        time: 0.057058334
+        value: 0.021980286
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -5338,7 +5338,7 @@ GameObject:
   - component: {fileID: 1307959902418770927}
   - component: {fileID: 1155069747474549649}
   - component: {fileID: 7057993487441499932}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: TankFree_Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5353,7 +5353,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3204600701899038702}
   serializedVersion: 2
-  m_LocalRotation: {x: 3.621977e-15, y: 1, z: -0.000000021855694, w: 0.00000016292068}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -5422,7 +5422,7 @@ GameObject:
   - component: {fileID: 2461117180071883566}
   - component: {fileID: 7371575051513470332}
   - component: {fileID: 7135777731096935815}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: TankFree_Tower
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5437,7 +5437,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4061311535302717451}
   serializedVersion: 2
-  m_LocalRotation: {x: 3.621977e-15, y: 1, z: -0.000000021855694, w: 0.00000016292068}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0.537362, z: 0.13646531}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -5510,10 +5510,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _gunAxis: {fileID: 887154210904398534}
   _gunAngleLimit:
-    Min: -90
-    Max: 90
-  _horRotateSpeed: 301
-  _vertRotateSpeed: 301
+    Min: -30
+    Max: 50
+  _horRotateSpeed: 15
+  _vertRotateSpeed: 0.3
   <FirePoint>k__BackingField: {fileID: 4103004368836394840}
   _controller: {fileID: 1614721657324601265}
   <Velocity>k__BackingField: 100
@@ -5523,8 +5523,8 @@ MonoBehaviour:
   _muzzleEffect: {fileID: 4634390515941359480}
   _smokeEffect: {fileID: 2348905437675877046}
   _hitEffect: {fileID: 4634670519657512926}
-  _fireSound: {fileID: 0}
-  _hitSound: {fileID: 0}
+  _fireSound: {fileID: 8300000, guid: 95502f053e4521d4e9eaf3c777aa8799, type: 3}
+  _hitSound: {fileID: 8300000, guid: dff85f79f1858594eae39a3b3f3f17d0, type: 3}
 --- !u!1 &4141107367166102568
 GameObject:
   m_ObjectHideFlags: 0
@@ -5540,9 +5540,9 @@ GameObject:
   - component: {fileID: 555560535973843870}
   - component: {fileID: 9110760187036962709}
   - component: {fileID: 3676345835290403703}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Tank_Model
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5578,7 +5578,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4141107367166102568}
   serializedVersion: 4
-  m_Mass: 1750
+  m_Mass: 5000
   m_Drag: 0
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -5594,7 +5594,7 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 0
 --- !u!64 &2575485336182599972
@@ -5632,9 +5632,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _rotateSpeed: 1
-  _invertVertical: 1
-  _invertMouseY: 0
-  _mouseSensitivity: 0.05
 --- !u!114 &555560535973843870
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5783,7 +5780,7 @@ GameObject:
   - component: {fileID: 8833026872759663405}
   - component: {fileID: 9160162853118552993}
   - component: {fileID: 4873759605602402563}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: RightFront
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5798,8 +5795,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4597693235707606944}
   serializedVersion: 2
-  m_LocalRotation: {x: 1.7112914e-15, y: 1, z: -0.000000021855694, w: 0.0000000754979}
-  m_LocalPosition: {x: -0.8260002, y: -0.38199985, z: -0.49972534}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.829, y: -0.382, z: 0.6239929}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5822,7 +5819,7 @@ WheelCollider:
   m_SuspensionDistance: 0.3
   m_ForceAppPointDistance: 0
   m_Mass: 20
-  m_WheelDampingRate: 0.25
+  m_WheelDampingRate: 1
   m_ForwardFriction:
     m_ExtremumSlip: 0.4
     m_ExtremumValue: 1
@@ -5869,7 +5866,7 @@ GameObject:
   - component: {fileID: 5691218568237436503}
   - component: {fileID: 6712948760898068196}
   - component: {fileID: 4971063060886235578}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: TankFree_Wheel_b_right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5884,8 +5881,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4728441832688446577}
   serializedVersion: 2
-  m_LocalRotation: {x: 1.7112914e-15, y: 1, z: -0.000000021855694, w: 0.0000000754979}
-  m_LocalPosition: {x: -0.826, y: -0.50299996, z: 0.6239881}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.829, y: -0.50299996, z: -0.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5952,7 +5949,7 @@ GameObject:
   - component: {fileID: 4800744601526930998}
   - component: {fileID: 4634390515941359480}
   - component: {fileID: 4635502553548774890}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: MuzzleFlash01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10853,7 +10850,7 @@ GameObject:
   - component: {fileID: 4800387610728913306}
   - component: {fileID: 4634670519657512926}
   - component: {fileID: 4635574000733626226}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: FlashHeadon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15753,7 +15750,7 @@ GameObject:
   - component: {fileID: 155989317696843020}
   - component: {fileID: 7872841881559635287}
   - component: {fileID: 8659532305224875972}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: LeftFront
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15768,8 +15765,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5782754055096855255}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.000000043711385, y: 1, z: 0.0000000218557, w: 0.00000011920929}
-  m_LocalPosition: {x: 0.829, y: -0.38199985, z: -0.49972534}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.826, y: -0.382, z: 0.624}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -15792,7 +15789,7 @@ WheelCollider:
   m_SuspensionDistance: 0.3
   m_ForceAppPointDistance: 0
   m_Mass: 20
-  m_WheelDampingRate: 0.25
+  m_WheelDampingRate: 1
   m_ForwardFriction:
     m_ExtremumSlip: 0.4
     m_ExtremumValue: 1
@@ -15839,7 +15836,7 @@ GameObject:
   - component: {fileID: 3107208568825487780}
   - component: {fileID: 2923930538087304845}
   - component: {fileID: 9078592985670271906}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15853,7 +15850,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7307309859945511275}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -15862,8 +15859,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchoredPosition: {x: 0, y: -0.00002670288}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2923930538087304845
 CanvasRenderer:
@@ -15914,7 +15911,7 @@ GameObject:
   - component: {fileID: 5936371169582300699}
   - component: {fileID: 3255457685656606877}
   - component: {fileID: 1553771950730792340}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: LeftRear
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15929,8 +15926,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8203232581123284658}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.00000008742278, y: 1, z: -0.000000021855701, w: 0.0000000754979}
-  m_LocalPosition: {x: 0.829, y: -0.38199997, z: 0.6239929}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.826, y: -0.38199997, z: -0.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -15953,7 +15950,7 @@ WheelCollider:
   m_SuspensionDistance: 0.3
   m_ForceAppPointDistance: 0
   m_Mass: 20
-  m_WheelDampingRate: 0.25
+  m_WheelDampingRate: 1
   m_ForwardFriction:
     m_ExtremumSlip: 0.4
     m_ExtremumValue: 1
@@ -15998,7 +15995,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 393533107995463146}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: wheels
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16035,7 +16032,7 @@ GameObject:
   - component: {fileID: 5976043317202117819}
   - component: {fileID: 7741443803038689682}
   - component: {fileID: 6006781544045699345}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: AudioSystem
   m_TagString: Untagged
   m_Icon: {fileID: 0}
